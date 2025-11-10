@@ -1,0 +1,97 @@
+<mat-card class="student-card">
+  <div class="header">🎓 Student Management</div>
+
+  <div class="student-container">
+    <!-- LEFT SIDE - Add/Edit Student -->
+    <div class="form-section">
+      <h3>Add New Student</h3>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Name</mat-label>
+        <input matInput [(ngModel)]="student.name" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Age</mat-label>
+        <input matInput type="number" [(ngModel)]="student.age" />
+      </mat-form-field>
+
+      <label>Gender:</label>
+      <mat-radio-group [(ngModel)]="student.gender" class="radio-group">
+        <mat-radio-button value="Male">Male</mat-radio-button>
+        <mat-radio-button value="Female">Female</mat-radio-button>
+      </mat-radio-group>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Department</mat-label>
+        <mat-select [(ngModel)]="student.department">
+          <mat-option value="Science">Science</mat-option>
+          <mat-option value="Commerce">Commerce</mat-option>
+          <mat-option value="Arts">Arts</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div *ngIf="!editMode; else editBtns">
+        <button mat-flat-button color="primary" class="add-btn" (click)="addStudent()">
+          Add Student
+        </button>
+      </div>
+
+      <ng-template #editBtns>
+        <div class="btn-group">
+          <button mat-flat-button color="accent" (click)="updateStudent()">Update</button>
+          <button mat-stroked-button color="warn" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- RIGHT SIDE - Student Table -->
+    <div class="table-section">
+      <table mat-table [dataSource]="students" class="mat-elevation-z1 full-table">
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>Id</th>
+          <td mat-cell *matCellDef="let s">{{ s.id }}</td>
+        </ng-container>
+
+        <!-- Name -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let s">{{ s.name }}</td>
+        </ng-container>
+
+        <!-- Age -->
+        <ng-container matColumnDef="age">
+          <th mat-header-cell *matHeaderCellDef>Age</th>
+          <td mat-cell *matCellDef="let s">{{ s.age }}</td>
+        </ng-container>
+
+        <!-- Gender -->
+        <ng-container matColumnDef="gender">
+          <th mat-header-cell *matHeaderCellDef>Gender</th>
+          <td mat-cell *matCellDef="let s">{{ s.gender }}</td>
+        </ng-container>
+
+        <!-- Department -->
+        <ng-container matColumnDef="department">
+          <th mat-header-cell *matHeaderCellDef>Department</th>
+          <td mat-cell *matCellDef="let s">{{ s.department }}</td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let s">
+            <button mat-stroked-button color="primary" class="small" (click)="edit(s)">Edit</button>
+            <button mat-stroked-button color="warn" class="small" (click)="remove(s.id)">
+              Remove
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </div>
+</mat-card>

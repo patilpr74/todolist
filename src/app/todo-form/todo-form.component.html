@@ -1,0 +1,69 @@
+<mat-card class="main-card">
+  <div class="header">
+    📝 <strong>To-Do List Form</strong>
+  </div>
+  <p class="sub-text">
+    Manage your tasks efficiently by adding, editing, and completing your to-dos below.
+  </p>
+
+  <div class="todo-container">
+    <!-- LEFT SIDE -->
+    <div class="todo-left">
+      <h4>TODO Title</h4>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Enter todo title</mat-label>
+        <input matInput [(ngModel)]="todoText" />
+      </mat-form-field>
+
+      <div *ngIf="!editMode; else editBtns">
+        <button mat-flat-button color="primary" class="full" (click)="addTodo()">
+          Add Todo
+        </button>
+      </div>
+
+      <ng-template #editBtns>
+        <div class="btn-group">
+          <button mat-flat-button color="accent" (click)="updateTodo()">Update</button>
+          <button mat-stroked-button color="warn" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="todo-right">
+      <div class="status-badges">
+        <span class="badge pending">Pending: {{ pendingCount }}</span>
+        <span class="badge completed">Completed: {{ completedCount }}</span>
+      </div>
+
+      <div class="todo-list">
+        <div class="todo-item" *ngFor="let t of todos">
+          <div class="left-side">
+            <mat-checkbox
+              [checked]="t.status === 'Completed'"
+              (change)="toggleStatus(t)"
+            ></mat-checkbox>
+
+            <div class="text">
+              <strong [ngClass]="{ 'done': t.status === 'Completed' }">{{ t.todoItem }}</strong>
+              <span
+                *ngIf="t.status === 'Completed'"
+                class="chip-status completed-chip"
+                >Completed</span
+              >
+            </div>
+          </div>
+
+          <div class="actions">
+            <button mat-stroked-button color="primary" class="btn-sm" (click)="edit(t)">
+              Edit
+            </button>
+            <button mat-stroked-button color="warn" class="btn-sm" (click)="remove(t.todoId)">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-card>

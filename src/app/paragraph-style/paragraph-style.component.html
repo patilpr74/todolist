@@ -1,0 +1,162 @@
+<mat-card class="main-card">
+  <div class="header">Dynamic Paragraph Styling with ngModel & Property Binding</div>
+
+  <div class="two-col">
+    <!-- Left Section -->
+    <div class="left">
+      <h3 class="blue">Style Controls</h3>
+
+      <mat-label>Paragraph Text:</mat-label>
+      <textarea [(ngModel)]="paragraphText" rows="3" class="form-control"></textarea>
+
+      <div class="flex">
+        <div>
+          <label>Border Style:</label>
+          <select [(ngModel)]="borderStyle">
+            <option>solid</option>
+            <option>dotted</option>
+            <option>dashed</option>
+            <option>double</option>
+          </select>
+        </div>
+        <div>
+          <label>Border Width: {{borderWidth}}px</label>
+          <input type="range" [(ngModel)]="borderWidth" min="0" max="20">
+        </div>
+      </div>
+
+      <div class="flex">
+        <div>
+          <label>Border Color:</label>
+          <input type="color" [(ngModel)]="borderColor">
+        </div>
+        <div>
+          <label>Border Radius: {{borderRadius}}px</label>
+          <input type="range" [(ngModel)]="borderRadius" min="0" max="50">
+        </div>
+      </div>
+
+      <div class="flex">
+        <div>
+          <label>Font Size: {{fontSize}}px</label>
+          <input type="range" [(ngModel)]="fontSize" min="10" max="50">
+        </div>
+        <div>
+          <label>Padding: {{padding}}px</label>
+          <input type="range" [(ngModel)]="padding" min="0" max="50">
+        </div>
+      </div>
+
+      <div class="flex">
+        <div>
+          <label>Text Color:</label>
+          <input type="color" [(ngModel)]="textColor">
+        </div>
+        <div>
+          <label>Background Color:</label>
+          <input type="color" [(ngModel)]="backgroundColor">
+        </div>
+      </div>
+
+      <div>
+        <label>Preset Styles:</label>
+        <div class="preset-btns">
+          <button mat-stroked-button color="primary" (click)="applyPreset('modern')">Modern</button>
+          <button mat-stroked-button color="accent" (click)="applyPreset('classic')">Classic</button>
+          <button mat-stroked-button color="warn" (click)="applyPreset('vibrant')">Vibrant</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+      <h3 class="green">Live Preview</h3>
+
+      <mat-card class="preview">
+        <h4>Styled Paragraph:</h4>
+        <p [ngStyle]="paragraphStyle">{{ paragraphText }}</p>
+      </mat-card>
+
+      <!-- Shadow Effects -->
+      <div class="effects">
+        <h4 class="shadow-title">☀️ Shadow Effects</h4>
+        <mat-checkbox [(ngModel)]="enableShadow">Enable Shadow</mat-checkbox>
+
+        <div *ngIf="enableShadow" class="flex">
+          <div>
+            <label>H-Offset: {{hOffset}}px</label>
+            <input type="range" [(ngModel)]="hOffset" min="-50" max="50">
+          </div>
+          <div>
+            <label>V-Offset: {{vOffset}}px</label>
+            <input type="range" [(ngModel)]="vOffset" min="-50" max="50">
+          </div>
+        </div>
+
+        <div *ngIf="enableShadow" class="flex">
+          <div>
+            <label>Blur: {{blur}}px</label>
+            <input type="range" [(ngModel)]="blur" min="0" max="50">
+          </div>
+          <div>
+            <label>Spread: {{spread}}px</label>
+            <input type="range" [(ngModel)]="spread" min="0" max="50">
+          </div>
+        </div>
+
+        <div *ngIf="enableShadow" class="flex">
+          <label>Shadow Color:</label>
+          <input type="color" [(ngModel)]="shadowColor">
+          <mat-checkbox [(ngModel)]="inset">Inset</mat-checkbox>
+        </div>
+      </div>
+
+      <!-- Outline Effects -->
+      <div class="effects">
+        <h4 class="outline-title">🟣 Outline Effects</h4>
+        <mat-checkbox [(ngModel)]="enableOutline">Enable Outline</mat-checkbox>
+
+        <div *ngIf="enableOutline" class="flex">
+          <div>
+            <label>Width: {{outlineWidth}}px</label>
+            <input type="range" [(ngModel)]="outlineWidth" min="1" max="10">
+          </div>
+          <div>
+            <label>Style:</label>
+            <select [(ngModel)]="outlineStyle">
+              <option>solid</option>
+              <option>dotted</option>
+              <option>dashed</option>
+            </select>
+          </div>
+        </div>
+
+        <div *ngIf="enableOutline" class="flex">
+          <div>
+            <label>Color:</label>
+            <input type="color" [(ngModel)]="outlineColor">
+          </div>
+          <div>
+            <label>Offset: {{outlineOffset}}px</label>
+            <input type="range" [(ngModel)]="outlineOffset" min="0" max="20">
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Style Values -->
+      <div class="effects">
+        <h4 class="blue">📊 Current Style Values:</h4>
+        <p>
+          <b>Border:</b> {{borderWidth}}px {{borderStyle}} {{borderColor}}<br>
+          <b>Border Radius:</b> {{borderRadius}}px<br>
+          <b>Font Size:</b> {{fontSize}}px<br>
+          <b>Padding:</b> {{padding}}px<br>
+          <b>Text Color:</b> {{textColor}}<br>
+          <b>Background:</b> {{backgroundColor}}<br>
+          <b>Shadow:</b> {{enableShadow ? 'On' : 'Off'}}<br>
+          <b>Outline:</b> {{enableOutline ? 'On' : 'Off'}}
+        </p>
+      </div>
+    </div>
+  </div>
+</mat-card>

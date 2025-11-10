@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f2f6fb;
+}
+
+mat-card { margin-bottom: 12px; }
+
+.full { width:100%; }
+.mat-form-field { width:100%; }

@@ -1,0 +1,38 @@
+<mat-card class="main-card">
+  <h2 class="header">Todo List</h2>
+
+  <!-- Top Stats -->
+  <div class="status-cards">
+    <mat-card class="status-card completed">
+      <h3>Completed</h3>
+      <p>{{ completedCount }}</p>
+    </mat-card>
+    <mat-card class="status-card in-progress">
+      <h3>In Progress</h3>
+      <p>{{ inProgressCount }}</p>
+    </mat-card>
+    <mat-card class="status-card pending">
+      <h3>Pending</h3>
+      <p>{{ pendingCount }}</p>
+    </mat-card>
+  </div>
+
+  <!-- Todo Cards -->
+  <div class="todo-list">
+    <mat-card *ngFor="let todo of todos" class="todo-card">
+      <div class="todo-header">
+        <h3>{{ todo.title }}</h3>
+        <span class="chip" [ngClass]="getStatusClass(todo.status)">
+          {{ todo.status }}
+        </span>
+      </div>
+
+      <p class="desc">{{ todo.description }}</p>
+
+      <div class="footer">
+        <small>Created: {{ todo.createdAt }}</small>
+        <span class="id-tag">ID: {{ todo.id }}</span>
+      </div>
+    </mat-card>
+  </div>
+</mat-card>
